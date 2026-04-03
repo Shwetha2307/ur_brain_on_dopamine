@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YOUR BRAIN ON DOPAMINE</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Space+Grotesk:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --dopamine: #FF2D55;
+    --serotonin: #FFD60A;
+    --neuron: #30D158;
+    --void: #0a0a0f;
+    --plasma: #BF5AF2;
+    --electric: #0A84FF;
+    --glow-pink: rgba(255,45,85,0.4);
+    --glow-yellow: rgba(255,214,10,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--void);
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  #cursor {
+    width: 20px; height: 20px;
+    border: 2px solid var(--dopamine);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 99999;
+    transition: transform 0.1s ease, background 0.1s;
+    mix-blend-mode: difference;
+  }
+  #cursor-dot {
+    width: 6px; height: 6px;
+    background: var(--dopamine);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 99999;
+  }
+
+  /* AUDIO BUTTON */
+  #audio-btn {
+    position: fixed; top: 20px; right: 20px; z-index: 9999;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,45,85,0.5);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 50px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    cursor: none;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s;
+    letter-spacing: 1px;
+  }
+  #audio-btn:hover { background: rgba(255,45,85,0.2); transform: scale(1.05); }
+
+  /* PROGRESS BAR */
+  #progress-bar {
+    position: fixed; top: 0; left: 0; height: 3px;
+    background: linear-gradient(90deg, var(--dopamine), var(--plasma), var(--serotonin));
+    z-index: 9998; width: 0%;
+    transition: width 0.1s;
+    box-shadow: 0 0 10px var(--dopamine);
+  }
+
+  /* SECTION COMMONS */
+  section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 20px;
+  }
+
+  /* ===== SECTION 1: HERO ===== */
+  #hero {
+    background: var(--void);
+    text-align: center;
+  }
+
+  #hero-bg {
+    position: absolute; inset: 0;
+    overflow: hidden;
+  }
+
+  .neuron-particle {
+    position: absolute;
+    border-radius: 50%;
+    animation: float-neuron linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes float-neuron {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+  }
+
+  #hero h1 {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(60px, 15vw, 160px);
+    letter-spacing: 4px;
+    line-height: 0.9;
+    position: relative;
+    z-index: 2;
+    animation: title-glitch 3s infinite;
+  }
+
+  .hero-d { color: var(--dopamine); text-shadow: 0 0 40px var(--glow-pink), 0 0 80px var(--glow-pink); }
+  .hero-o { color: var(--serotonin); }
+  .hero-p { color: var(--plasma); }
+  .hero-rest { color: #fff; }
+
+  @keyframes title-glitch {
+    0%, 90%, 100% { transform: none; filter: none; }
+    91% { transform: translate(-3px, 1px); filter: hue-rotate(90deg); }
+    93% { transform: translate(3px, -1px); filter: hue-rotate(-90deg); }
+    95% { transform: translate(-2px, 2px); filter: hue-rotate(180deg); }
+    97% { transform: none; filter: none; }
+  }
+
+  #hero-sub {
+    font-size: clamp(14px, 3vw, 22px);
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-top: 20px;
+    position: relative; z-index: 2;
+    font-family: 'Space Mono', monospace;
+  }
+
+  #scroll-hint {
+    position: absolute; bottom: 40px;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    animation: bounce 2s infinite;
+    font-size: 12px; color: rgba(255,255,255,0.4);
+    letter-spacing: 3px;
+  }
+  .scroll-arrow {
+    width: 20px; height: 20px;
+    border-right: 2px solid var(--dopamine);
+    border-bottom: 2px solid var(--dopamine);
+    transform: rotate(45deg);
+    animation: pulse-arrow 1.5s infinite;
+  }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(10px)} }
+  @keyframes pulse-arrow { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  /* BRAIN CANVAS */
+  #brain-canvas {
+    position: absolute; z-index: 1;
+    opacity: 0.15;
+  }
+
+  /* ===== SECTION 2: WHAT IS DOPAMINE ===== */
+  #what {
+    background: linear-gradient(180deg, var(--void) 0%, #0d0520 100%);
+  }
+
+  .big-stat {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(80px, 20vw, 220px);
+    line-height: 1;
+    color: var(--plasma);
+    text-shadow: 0 0 60px rgba(191,90,242,0.5);
+    position: relative;
+    z-index: 2;
+    animation: stat-pop 0.5s cubic-bezier(0.68,-0.55,0.265,1.55) both;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--plasma);
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    opacity: 0.8;
+  }
+
+  .section-title {
+    font-size: clamp(28px, 5vw, 56px);
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    max-width: 800px;
+    margin-bottom: 30px;
+  }
+
+  .section-body {
+    font-size: clamp(14px, 2vw, 18px);
+    color: rgba(255,255,255,0.65);
+    text-align: center;
+    max-width: 600px;
+    line-height: 1.7;
+  }
+
+  /* MOLECULE ANIMATION */
+  #molecule-wrap {
+    position: relative; width: 260px; height: 260px;
+    margin: 40px auto;
+  }
+
+  .mol-ring {
+    position: absolute; border-radius: 50%;
+    border: 1px solid;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    animation: spin linear infinite;
+  }
+
+  .mol-atom {
+    position: absolute;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    top: 50%; left: 50%;
+  }
+
+  @keyframes spin { from{transform:translate(-50%,-50%) rotate(0deg)} to{transform:translate(-50%,-50%) rotate(360deg)} }
+  @keyframes spin-rev { from{transform:translate(-50%,-50%) rotate(0deg)} to{transform:translate(-50%,-50%) rotate(-360deg)} }
+
+  /* ===== SECTION 3: DOPAMINE LOOP ===== */
+  #loop-section {
+    background: #080810;
+  }
+
+  .loop-diagram {
+    display: flex; align-items: center; gap: 0;
+    flex-wrap: wrap; justify-content: center;
+    max-width: 900px;
+    margin: 40px auto;
+    position: relative;
+  }
+
+  .loop-step {
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; padding: 0 10px;
+    cursor: none;
+    transition: transform 0.3s;
+  }
+
+  .loop-step:hover { transform: translateY(-8px); }
+  .loop-step:hover .loop-icon { box-shadow: 0 0 30px currentColor; }
+
+  .loop-icon {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    margin-bottom: 12px;
+    transition: box-shadow 0.3s;
+    position: relative;
+    z-index: 2;
+  }
+
+  .loop-arrow {
+    font-size: 24px;
+    color: rgba(255,255,255,0.3);
+    padding: 0 5px;
+    padding-bottom: 30px;
+  }
+
+  .loop-label {
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .loop-desc {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    max-width: 90px;
+    line-height: 1.4;
+  }
+
+  /* REWARD METER */
+  #reward-meter {
+    width: 100%; max-width: 500px;
+    margin: 40px auto;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,45,85,0.2);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+  }
+
+  .meter-bar-wrap {
+    background: rgba(255,255,255,0.08);
+    border-radius: 50px;
+    height: 24px; width: 100%;
+    overflow: hidden; margin: 15px 0;
+  }
+
+  .meter-bar {
+    height: 100%; border-radius: 50px;
+    background: linear-gradient(90deg, var(--dopamine), var(--plasma), var(--serotonin));
+    width: 0%;
+    transition: width 0.5s cubic-bezier(0.68,-0.55,0.265,1.55);
+    box-shadow: 0 0 15px var(--dopamine);
+    position: relative;
+  }
+
+  .meter-bar::after {
+    content: '';
+    position: absolute; right: 0; top: 0; bottom: 0; width: 30px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 0 50px 50px 0;
+    animation: shimmer 1.5s infinite;
+  }
+  @keyframes shimmer { 0%,100%{opacity:1}50%{opacity:0.3} }
+
+  #dopamine-level {
+    font-family: 'Bangers', cursive;
+    font-size: 72px;
+    color: var(--dopamine);
+    text-shadow: 0 0 30px var(--glow-pink);
+    line-height: 1;
+  }
+
+  .hit-btn {
+    background: var(--dopamine);
+    color: #fff;
+    border: none;
+    padding: 16px 40px;
+    border-radius: 50px;
+    font-family: 'Bangers', cursive;
+    font-size: 24px;
+    letter-spacing: 2px;
+    cursor: none;
+    transition: all 0.2s;
+    box-shadow: 0 0 20px var(--glow-pink);
+    margin-top: 15px;
+    display: inline-block;
+  }
+  .hit-btn:hover { transform: scale(1.05); box-shadow: 0 0 40px var(--glow-pink); }
+  .hit-btn:active { transform: scale(0.95); }
+
+  /* ===== SECTION 4: ACTIVITIES ===== */
+  #activities {
+    background: linear-gradient(180deg, #080810 0%, #0a0a0f 100%);
+  }
+
+  .activities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    width: 100%; max-width: 900px;
+    margin-top: 40px;
+  }
+
+  .activity-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 20px 15px;
+    text-align: center;
+    cursor: none;
+    transition: all 0.3s cubic-bezier(0.68,-0.55,0.265,1.55);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .activity-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--card-color, var(--dopamine));
+    opacity: 0;
+    transition: opacity 0.3s;
+    border-radius: inherit;
+  }
+
+  .activity-card:hover { transform: translateY(-8px) scale(1.02); border-color: var(--card-color, var(--dopamine)); }
+  .activity-card:hover::before { opacity: 0.1; }
+
+  .activity-icon { font-size: 36px; margin-bottom: 10px; }
+  .activity-name { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .activity-boost {
+    font-family: 'Bangers', cursive;
+    font-size: 28px;
+    color: var(--card-color, var(--dopamine));
+    text-shadow: 0 0 10px var(--card-color, var(--glow-pink));
+  }
+  .activity-bar-wrap {
+    background: rgba(255,255,255,0.1);
+    border-radius: 50px; height: 4px;
+    margin-top: 8px; overflow: hidden;
+  }
+  .activity-bar {
+    height: 100%; border-radius: 50px;
+    background: var(--card-color, var(--dopamine));
+    transition: width 1s ease;
+  }
+
+  /* ===== SECTION 5: QUIZ ===== */
+  #quiz-section {
+    background: #080810;
+  }
+
+  .quiz-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,45,85,0.2);
+    border-radius: 24px;
+    padding: 40px;
+    max-width: 600px;
+    width: 100%;
+  }
+
+  .quiz-question {
+    font-size: clamp(18px, 3vw, 24px);
+    font-weight: 700;
+    margin-bottom: 30px;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .quiz-options {
+    display: grid; gap: 12px;
+  }
+
+  .quiz-option {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 16px 20px;
+    cursor: none;
+    transition: all 0.2s;
+    font-size: 15px;
+    text-align: left;
+    color: #fff;
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .quiz-option:hover { background: rgba(255,45,85,0.15); border-color: var(--dopamine); transform: translateX(5px); }
+  .quiz-option.correct { background: rgba(48,209,88,0.2); border-color: var(--neuron); }
+  .quiz-option.wrong { background: rgba(255,45,85,0.2); border-color: var(--dopamine); }
+
+  .option-letter {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px; font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .quiz-progress {
+    display: flex; gap: 8px; margin-bottom: 30px; justify-content: center;
+  }
+  .quiz-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    transition: background 0.3s;
+  }
+  .quiz-dot.done { background: var(--dopamine); box-shadow: 0 0 10px var(--glow-pink); }
+
+  #quiz-feedback {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: 700;
+    min-height: 30px;
+    transition: all 0.3s;
+  }
+
+  /* ===== SECTION 6: HACKS ===== */
+  #hacks {
+    background: linear-gradient(180deg, #0a0a0f 0%, #0d1a0d 100%);
+  }
+
+  .hacks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    max-width: 900px; width: 100%;
+    margin-top: 40px;
+  }
+
+  .hack-card {
+    background: rgba(48,209,88,0.05);
+    border: 1px solid rgba(48,209,88,0.15);
+    border-radius: 20px;
+    padding: 28px;
+    transition: all 0.3s;
+    cursor: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hack-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    background: var(--neuron);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .hack-card:hover { transform: translateY(-5px); background: rgba(48,209,88,0.1); border-color: var(--neuron); }
+  .hack-card:hover::after { transform: scaleX(1); }
+
+  .hack-num {
+    font-family: 'Bangers', cursive;
+    font-size: 48px;
+    color: var(--neuron);
+    opacity: 0.3;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .hack-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: var(--neuron); }
+  .hack-desc { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+  /* ===== SECTION 7: FINALE ===== */
+  #finale {
+    background: var(--void);
+    text-align: center;
+    min-height: 100vh;
+  }
+
+  #finale-title {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(50px, 12vw, 130px);
+    letter-spacing: 3px;
+    line-height: 1;
+    position: relative; z-index: 2;
+    background: linear-gradient(135deg, var(--dopamine), var(--plasma), var(--serotonin));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradient-shift 3s ease infinite;
+    background-size: 200% 200%;
+  }
+
+  @keyframes gradient-shift {
+    0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%}
+  }
+
+  #finale-sub {
+    font-size: clamp(14px, 2.5vw, 20px);
+    color: rgba(255,255,255,0.5);
+    margin-top: 20px;
+    letter-spacing: 3px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .score-display {
+    margin: 40px auto;
+    display: inline-block;
+    position: relative;
+  }
+
+  .score-ring {
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 3px solid rgba(255,45,85,0.2);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    animation: ring-pulse 2s infinite;
+  }
+
+  @keyframes ring-pulse {
+    0%,100%{box-shadow:0 0 0 0 rgba(255,45,85,0.4)}
+    50%{box-shadow:0 0 0 20px rgba(255,45,85,0)}
+  }
+
+  #final-score {
+    font-family: 'Bangers', cursive;
+    font-size: 80px;
+    color: var(--dopamine);
+    text-shadow: 0 0 30px var(--glow-pink);
+    line-height: 1;
+  }
+
+  .score-label { font-size: 13px; color: rgba(255,255,255,0.4); letter-spacing: 2px; }
+
+  /* PARTICLES CANVAS */
+  #particles-canvas {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* SCROLL ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .fade-up:nth-child(2) { transition-delay: 0.1s; }
+  .fade-up:nth-child(3) { transition-delay: 0.2s; }
+  .fade-up:nth-child(4) { transition-delay: 0.3s; }
+
+  /* SYNAPTIC FLASH */
+  .flash {
+    position: fixed; inset: 0;
+    background: rgba(255,45,85,0.15);
+    z-index: 9990;
+    pointer-events: none;
+    opacity: 0;
+    animation: flash-anim 0.3s ease-out;
+  }
+  @keyframes flash-anim { 0%{opacity:1} 100%{opacity:0} }
+
+  /* FLOATING PILLS */
+  .pill {
+    display: inline-block;
+    background: rgba(255,45,85,0.15);
+    border: 1px solid rgba(255,45,85,0.3);
+    border-radius: 50px;
+    padding: 6px 16px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--dopamine);
+    margin: 4px;
+  }
+
+  /* TICKER */
+  #ticker {
+    width: 100%;
+    background: var(--dopamine);
+    padding: 10px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+  }
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker-scroll 20s linear infinite;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #fff;
+  }
+  @keyframes ticker-scroll { from{transform:translateX(100vw)} to{transform:translateX(-100%)} }
+
+  /* MOBILE */
+  @media(max-width:600px) {
+    .loop-diagram { gap: 0; }
+    .loop-arrow { display: none; }
+    .loop-step { margin: 10px; }
+    .activities-grid { grid-template-columns: repeat(2, 1fr); }
+    .hacks-grid { grid-template-columns: 1fr; }
+  }
+
+  /* SPLAT EMOJI FLOAT */
+  .dopamine-splat {
+    position: fixed;
+    font-size: 24px;
+    pointer-events: none;
+    z-index: 9997;
+    animation: splat-float 1.5s ease-out forwards;
+  }
+  @keyframes splat-float {
+    0%{opacity:1;transform:translateY(0) scale(1)}
+    100%{opacity:0;transform:translateY(-120px) scale(0.5)}
+  }
+
+  /* SECTION DIVIDER */
+  .divider {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--dopamine), var(--plasma));
+    margin: 20px auto;
+    border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-dot"></div>
+
+<!-- PROGRESS -->
+<div id="progress-bar"></div>
+
+<!-- AUDIO -->
+<button id="audio-btn" onclick="toggleAudio()">🎵 SOUND: OFF</button>
+
+<!-- BACKGROUND PARTICLES -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- Audio generated via Web Audio API -->
+
+<!-- ===== SECTION 1: HERO ===== -->
+<section id="hero">
+  <div id="hero-bg"></div>
+  <canvas id="brain-canvas"></canvas>
+
+  <p class="section-label fade-up" style="position:relative;z-index:2">⚡ A neuroscience experience</p>
+
+  <h1 class="fade-up">
+    <span class="hero-d">D</span><span class="hero-rest">O</span><span class="hero-p">P</span><span class="hero-rest">A</span><span class="hero-d">M</span><span class="hero-o">I</span><span class="hero-p">N</span><span class="hero-rest">E</span>
+    <br>
+    <span style="font-size:0.5em;color:rgba(255,255,255,0.85)">YOUR BRAIN ON</span>
+  </h1>
+
+  <p id="hero-sub" class="fade-up">THE CHEMICAL THAT RUNS YOUR LIFE</p>
+
+  <div style="margin-top:30px;position:relative;z-index:2" class="fade-up">
+    <span class="pill">Scroll to unlock your brain</span>
+    <span class="pill">Interactive</span>
+    <span class="pill">Neuroscience</span>
+  </div>
+
+  <div id="scroll-hint">
+    <span style="letter-spacing:3px;font-size:11px">SCROLL DOWN</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div id="ticker">
+  <span class="ticker-inner">
+    ⚡ DOPAMINE RELEASED &nbsp;&nbsp;•&nbsp;&nbsp; 🧠 NEURONS FIRING &nbsp;&nbsp;•&nbsp;&nbsp; 🔥 REWARD CIRCUIT ACTIVATED &nbsp;&nbsp;•&nbsp;&nbsp; ✨ MOTIVATION ENGAGED &nbsp;&nbsp;•&nbsp;&nbsp; 💊 100% NATURAL HIGH &nbsp;&nbsp;•&nbsp;&nbsp; ⚡ DOPAMINE RELEASED &nbsp;&nbsp;•&nbsp;&nbsp; 🧠 NEURONS FIRING &nbsp;&nbsp;•&nbsp;&nbsp; 🔥 REWARD CIRCUIT ACTIVATED &nbsp;&nbsp;•&nbsp;&nbsp;
+  </span>
+</div>
+
+<!-- ===== SECTION 2: WHAT IS DOPAMINE ===== -->
+<section id="what">
+  <p class="section-label fade-up">01 / THE MOLECULE</p>
+  <h2 class="section-title fade-up">Meet the molecule that controls <span style="color:var(--dopamine)">everything</span> you do.</h2>
+  <div class="divider"></div>
+
+  <!-- MOLECULE -->
+  <div id="molecule-wrap" class="fade-up">
+    <div class="mol-ring" style="width:240px;height:240px;border-color:rgba(255,45,85,0.3);animation-duration:8s;animation-name:spin"></div>
+    <div class="mol-ring" style="width:180px;height:180px;border-color:rgba(191,90,242,0.4);animation-duration:5s;animation-name:spin-rev"></div>
+    <div class="mol-ring" style="width:120px;height:120px;border-color:rgba(255,214,10,0.5);animation-duration:3s;animation-name:spin"></div>
+
+    <div class="mol-atom" style="width:60px;height:60px;background:var(--dopamine);font-size:16px;font-family:'Space Mono',monospace;font-weight:700;transform:translate(-50%,-50%);box-shadow:0 0 30px var(--glow-pink)">DA</div>
+    <div class="mol-atom" style="width:24px;height:24px;background:var(--serotonin);font-size:9px;transform:translate(calc(-50% + 90px),-50%);font-family:'Space Mono',monospace;animation:spin 5s linear infinite reverse" >C</div>
+    <div class="mol-atom" style="width:24px;height:24px;background:var(--plasma);font-size:9px;transform:translate(calc(-50% - 90px),-50%);font-family:'Space Mono',monospace;animation:spin 7s linear infinite">N</div>
+    <div class="mol-atom" style="width:20px;height:20px;background:var(--electric);font-size:9px;transform:translate(-50%,calc(-50% - 90px));font-family:'Space Mono',monospace;animation:spin 6s linear infinite">O</div>
+    <div class="mol-atom" style="width:20px;height:20px;background:var(--neuron);font-size:9px;transform:translate(-50%,calc(-50% + 90px));font-family:'Space Mono',monospace;animation:spin 4s linear infinite reverse">H</div>
+  </div>
+
+  <div class="big-stat fade-up" id="count-stat">0</div>
+  <p class="section-body fade-up" style="margin-top:10px">dopamine molecules can fire in a <span style="color:var(--serotonin);font-weight:700">single synapse</span> per millisecond. That's faster than any computer ever built.</p>
+
+  <div style="margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;max-width:700px;width:100%" class="fade-up">
+    <div style="text-align:center;padding:20px;background:rgba(255,45,85,0.07);border:1px solid rgba(255,45,85,0.15);border-radius:16px">
+      <div style="font-family:'Bangers',cursive;font-size:52px;color:var(--dopamine)">0.1s</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.5);margin-top:4px">Time to release dopamine</div>
+    </div>
+    <div style="text-align:center;padding:20px;background:rgba(191,90,242,0.07);border:1px solid rgba(191,90,242,0.15);border-radius:16px">
+      <div style="font-family:'Bangers',cursive;font-size:52px;color:var(--plasma)">4</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.5);margin-top:4px">Brain pathways it controls</div>
+    </div>
+    <div style="text-align:center;padding:20px;background:rgba(255,214,10,0.07);border:1px solid rgba(255,214,10,0.15);border-radius:16px">
+      <div style="font-family:'Bangers',cursive;font-size:52px;color:var(--serotonin)">∞</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.5);margin-top:4px">Ways it shapes behavior</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 3: DOPAMINE LOOP ===== -->
+<section id="loop-section">
+  <p class="section-label fade-up">02 / THE LOOP</p>
+  <h2 class="section-title fade-up">The <span style="color:var(--serotonin)">reward loop</span> you're stuck in right now</h2>
+  <div class="divider"></div>
+  <p class="section-body fade-up">Every like, every snack, every win triggers the same ancient circuit.</p>
+
+  <div class="loop-diagram fade-up">
+    <div class="loop-step">
+      <div class="loop-icon" style="background:rgba(255,45,85,0.2);border:2px solid var(--dopamine);color:var(--dopamine)">👁️</div>
+      <div class="loop-label" style="color:var(--dopamine)">Trigger</div>
+      <div class="loop-desc">You see something exciting or anticipate reward</div>
+    </div>
+    <div class="loop-arrow">→</div>
+    <div class="loop-step">
+      <div class="loop-icon" style="background:rgba(191,90,242,0.2);border:2px solid var(--plasma);color:var(--plasma)">⚡</div>
+      <div class="loop-label" style="color:var(--plasma)">Dopamine</div>
+      <div class="loop-desc">Neurons fire. Dopamine floods your striatum</div>
+    </div>
+    <div class="loop-arrow">→</div>
+    <div class="loop-step">
+      <div class="loop-icon" style="background:rgba(255,214,10,0.2);border:2px solid var(--serotonin);color:var(--serotonin)">🎯</div>
+      <div class="loop-label" style="color:var(--serotonin)">Action</div>
+      <div class="loop-desc">You reach for it, scroll more, eat it, buy it</div>
+    </div>
+    <div class="loop-arrow">→</div>
+    <div class="loop-step">
+      <div class="loop-icon" style="background:rgba(48,209,88,0.2);border:2px solid var(--neuron);color:var(--neuron)">🏆</div>
+      <div class="loop-label" style="color:var(--neuron)">Reward</div>
+      <div class="loop-desc">Brain says "yes" — memory encoded</div>
+    </div>
+    <div class="loop-arrow">→</div>
+    <div class="loop-step">
+      <div class="loop-icon" style="background:rgba(10,132,255,0.2);border:2px solid var(--electric);color:var(--electric)">🔁</div>
+      <div class="loop-label" style="color:var(--electric)">Craving</div>
+      <div class="loop-desc">Now you want MORE. The loop repeats.</div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE DOPAMINE METER -->
+  <div id="reward-meter" class="fade-up">
+    <p style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:3px;color:rgba(255,255,255,0.4);text-transform:uppercase;margin-bottom:5px">Your dopamine level</p>
+    <div id="dopamine-level">0%</div>
+    <div class="meter-bar-wrap">
+      <div class="meter-bar" id="main-meter-bar"></div>
+    </div>
+    <p style="font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:15px" id="meter-msg">Press the button. You know you want to.</p>
+    <button class="hit-btn" onclick="hitDopamine()">⚡ GET A HIT</button>
+    <div style="margin-top:15px;font-size:12px;color:rgba(255,255,255,0.3)" id="streak-display"></div>
+  </div>
+</section>
+
+<!-- ===== SECTION 4: ACTIVITIES ===== -->
+<section id="activities">
+  <p class="section-label fade-up">03 / THE SOURCES</p>
+  <h2 class="section-title fade-up">What gives you the <span style="color:var(--dopamine)">biggest hit?</span></h2>
+  <div class="divider"></div>
+  <p class="section-body fade-up">Tap each one to fire those neurons 🧠</p>
+
+  <div class="activities-grid fade-up" id="act-grid">
+    <!-- Injected by JS -->
+  </div>
+</section>
+
+<!-- ===== SECTION 5: QUIZ ===== -->
+<section id="quiz-section">
+  <p class="section-label fade-up">04 / THE TEST</p>
+  <h2 class="section-title fade-up">How well do you know your <span style="color:var(--plasma)">own brain?</span></h2>
+  <div class="divider"></div>
+
+  <div class="quiz-card fade-up">
+    <div class="quiz-progress" id="quiz-progress"></div>
+    <div class="quiz-question" id="quiz-q">Loading...</div>
+    <div class="quiz-options" id="quiz-opts"></div>
+    <div id="quiz-feedback"></div>
+  </div>
+</section>
+
+<!-- ===== SECTION 6: HACKS ===== -->
+<section id="hacks">
+  <p class="section-label fade-up">05 / THE HACKS</p>
+  <h2 class="section-title fade-up">Natural ways to <span style="color:var(--neuron)">boost dopamine</span> (no drugs needed)</h2>
+  <div class="divider"></div>
+
+  <div class="hacks-grid fade-up" id="hacks-grid">
+    <!-- Injected by JS -->
+  </div>
+</section>
+
+<!-- ===== SECTION 7: FINALE ===== -->
+<section id="finale">
+  <p class="section-label fade-up">FINAL VERDICT</p>
+  <h2 id="finale-title" class="fade-up">YOU ARE DOPAMINE</h2>
+  <p id="finale-sub" class="fade-up">EVERY CHOICE. EVERY CRAVING. EVERY WIN.</p>
+
+  <div class="score-display fade-up">
+    <div class="score-ring">
+      <div>
+        <div id="final-score">0</div>
+        <div class="score-label">QUIZ SCORE</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-body fade-up" id="finale-msg">Complete the quiz above to see your score!</p>
+
+  <div style="margin-top:40px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center" class="fade-up">
+    <button onclick="location.reload()" style="background:var(--dopamine);color:#fff;border:none;padding:14px 32px;border-radius:50px;font-family:'Bangers',cursive;font-size:20px;letter-spacing:2px;cursor:pointer;transition:all 0.2s;box-shadow:0 0 20px var(--glow-pink)">
+      ⚡ EXPERIENCE AGAIN
+    </button>
+    <button onclick="sharePage()" style="background:transparent;color:var(--plasma);border:2px solid var(--plasma);padding:14px 32px;border-radius:50px;font-family:'Bangers',cursive;font-size:20px;letter-spacing:2px;cursor:pointer;transition:all 0.2s">
+      📤 SHARE YOUR BRAIN
+    </button>
+  </div>
+
+  <p style="margin-top:60px;font-size:11px;color:rgba(255,255,255,0.2);letter-spacing:2px;font-family:'Space Mono',monospace">
+    MADE WITH ⚡ DOPAMINE — A WEBOREEL EXPERIENCE
+  </p>
+</section>
+
+<script>
+// ========= CURSOR =========
+const cursor = document.getElementById('cursor');
+const dot = document.getElementById('cursor-dot');
+let mx=0, my=0, cx=0, cy=0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  dot.style.left = mx-3+'px';
+  dot.style.top = my-3+'px';
+});
+
+(function moveCursor() {
+  cx += (mx-cx)*0.15;
+  cy += (my-cy)*0.15;
+  cursor.style.left = cx-10+'px';
+  cursor.style.top = cy-10+'px';
+  requestAnimationFrame(moveCursor);
+})();
+
+document.querySelectorAll('button,.activity-card,.quiz-option,.hack-card,.loop-step').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(2.5)'; cursor.style.background = 'rgba(255,45,85,0.3)'; });
+  el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; cursor.style.background = 'transparent'; });
+});
+
+// ========= PROGRESS BAR =========
+window.addEventListener('scroll', () => {
+  const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+});
+
+// ========= AUDIO — Web Audio Synth BGM =========
+let audioOn = false;
+let audioCtx = null;
+let masterGain = null;
+let beatInterval = null;
+let arpInterval = null;
+let bassOsc = null;
+
+function startSynth() {
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  masterGain = audioCtx.createGain();
+  masterGain.gain.setValueAtTime(0.0, audioCtx.currentTime);
+  masterGain.gain.linearRampToValueAtTime(0.5, audioCtx.currentTime + 1.5);
+  masterGain.connect(audioCtx.destination);
+
+  // ---- REVERB convolver (simple impulse) ----
+  const revLen = audioCtx.sampleRate * 1.5;
+  const revBuf = audioCtx.createBuffer(2, revLen, audioCtx.sampleRate);
+  for (let c = 0; c < 2; c++) {
+    const d = revBuf.getChannelData(c);
+    for (let i = 0; i < revLen; i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/revLen, 2);
+  }
+  const reverb = audioCtx.createConvolver();
+  reverb.buffer = revBuf;
+  const revGain = audioCtx.createGain();
+  revGain.gain.value = 0.18;
+  reverb.connect(revGain);
+  revGain.connect(masterGain);
+
+  // ---- BASS LINE ----
+  function playBass(freq, t, dur) {
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(freq, t);
+    osc.frequency.exponentialRampToValueAtTime(freq * 0.5, t + dur * 0.8);
+    g.gain.setValueAtTime(0.0, t);
+    g.gain.linearRampToValueAtTime(0.28, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    // low-pass filter
+    const lpf = audioCtx.createBiquadFilter();
+    lpf.type = 'lowpass';
+    lpf.frequency.value = 300;
+    osc.connect(lpf); lpf.connect(g); g.connect(masterGain);
+    osc.start(t); osc.stop(t + dur + 0.1);
+  }
+
+  // ---- KICK DRUM ----
+  function playKick(t) {
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.frequency.setValueAtTime(160, t);
+    osc.frequency.exponentialRampToValueAtTime(30, t + 0.12);
+    g.gain.setValueAtTime(1.2, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+    osc.connect(g); g.connect(masterGain);
+    osc.start(t); osc.stop(t + 0.3);
+  }
+
+  // ---- HI-HAT ----
+  function playHat(t, vol) {
+    const bufSize = audioCtx.sampleRate * 0.05;
+    const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) d[i] = Math.random()*2-1;
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf;
+    const hpf = audioCtx.createBiquadFilter();
+    hpf.type = 'highpass';
+    hpf.frequency.value = 7000;
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+    src.connect(hpf); hpf.connect(g); g.connect(masterGain);
+    src.start(t); src.stop(t + 0.06);
+  }
+
+  // ---- SYNTH PAD ----
+  function playPad(freq, t, dur) {
+    const osc1 = audioCtx.createOscillator();
+    const osc2 = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc1.type = 'sine'; osc2.type = 'triangle';
+    osc1.frequency.value = freq;
+    osc2.frequency.value = freq * 1.005; // slight detune = warmth
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.08, t + 0.3);
+    g.gain.linearRampToValueAtTime(0.06, t + dur - 0.3);
+    g.gain.linearRampToValueAtTime(0, t + dur);
+    osc1.connect(g); osc2.connect(g);
+    g.connect(reverb); g.connect(masterGain);
+    osc1.start(t); osc2.start(t);
+    osc1.stop(t+dur+0.1); osc2.stop(t+dur+0.1);
+  }
+
+  // ---- ARP MELODY ----
+  const arpNotes = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99]; // C major pentatonic-ish
+  function playArp(freq, t) {
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'square';
+    osc.frequency.value = freq;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.06, t+0.01);
+    g.gain.exponentialRampToValueAtTime(0.001, t+0.18);
+    const hpf = audioCtx.createBiquadFilter();
+    hpf.type = 'bandpass';
+    hpf.frequency.value = freq;
+    hpf.Q.value = 2;
+    osc.connect(hpf); hpf.connect(g);
+    g.connect(reverb); g.connect(masterGain);
+    osc.start(t); osc.stop(t+0.2);
+  }
+
+  const bpm = 128;
+  const beat = 60 / bpm;
+  const bassLine = [65.41, 65.41, 73.42, 65.41, 87.31, 65.41, 73.42, 82.41]; // F1-ish groove
+
+  let step = 0;
+  let arpStep = 0;
+
+  function scheduleBeat() {
+    if (!audioCtx) return;
+    const t = audioCtx.currentTime;
+
+    // kick on 1 and 3
+    if (step % 8 === 0 || step % 8 === 4) playKick(t);
+    // hi-hats
+    playHat(t, step % 2 === 0 ? 0.4 : 0.2);
+    // bass
+    playBass(bassLine[step % bassLine.length], t, beat * 0.85);
+    // pad every 8 steps
+    if (step % 8 === 0) {
+      const padFreqs = [130.81, 164.81, 196.00, 261.63];
+      padFreqs.forEach((f,i) => playPad(f, t + i*0.02, beat*7.8));
+    }
+
+    step++;
+  }
+
+  function scheduleArp() {
+    if (!audioCtx) return;
+    const t = audioCtx.currentTime;
+    const note = arpNotes[arpStep % arpNotes.length];
+    playArp(note * (arpStep % 12 < 6 ? 2 : 4), t);
+    arpStep++;
+  }
+
+  beatInterval = setInterval(scheduleBeat, beat * 1000);
+  arpInterval = setInterval(scheduleArp, beat * 500 * 0.5);
+  scheduleBeat();
+}
+
+function stopSynth() {
+  if (masterGain) {
+    masterGain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.5);
+    setTimeout(() => {
+      clearInterval(beatInterval);
+      clearInterval(arpInterval);
+      try { audioCtx.close(); } catch(e) {}
+      audioCtx = null; masterGain = null;
+    }, 600);
+  }
+}
+
+function toggleAudio() {
+  audioOn = !audioOn;
+  const btn = document.getElementById('audio-btn');
+  if (audioOn) {
+    startSynth();
+    btn.textContent = '🔊 SOUND: ON';
+    btn.style.borderColor = 'rgba(48,209,88,0.6)';
+    btn.style.color = '#30D158';
+  } else {
+    stopSynth();
+    btn.textContent = '🎵 SOUND: OFF';
+    btn.style.borderColor = 'rgba(255,45,85,0.5)';
+    btn.style.color = '#fff';
+  }
+}
+
+// ========= PARTICLES =========
+const pCanvas = document.getElementById('particles-canvas');
+const pCtx = pCanvas.getContext('2d');
+let particles = [];
+
+function resizeParticles() {
+  pCanvas.width = window.innerWidth;
+  pCanvas.height = window.innerHeight;
+}
+resizeParticles();
+window.addEventListener('resize', resizeParticles);
+
+const colors = ['#FF2D55','#BF5AF2','#FFD60A','#30D158','#0A84FF'];
+
+for (let i = 0; i < 60; i++) {
+  particles.push({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    r: Math.random() * 2 + 0.5,
+    vx: (Math.random()-0.5)*0.3,
+    vy: (Math.random()-0.5)*0.3,
+    color: colors[Math.floor(Math.random()*colors.length)],
+    alpha: Math.random()*0.4+0.1
+  });
+}
+
+function animParticles() {
+  pCtx.clearRect(0,0,pCanvas.width,pCanvas.height);
+  particles.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0) p.x = pCanvas.width;
+    if (p.x > pCanvas.width) p.x = 0;
+    if (p.y < 0) p.y = pCanvas.height;
+    if (p.y > pCanvas.height) p.y = 0;
+    pCtx.beginPath();
+    pCtx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+    pCtx.fillStyle = p.color;
+    pCtx.globalAlpha = p.alpha;
+    pCtx.fill();
+    pCtx.globalAlpha = 1;
+  });
+  requestAnimationFrame(animParticles);
+}
+animParticles();
+
+// ========= NEURON PARTICLES (HERO) =========
+const heroBg = document.getElementById('hero-bg');
+for (let i = 0; i < 20; i++) {
+  const el = document.createElement('div');
+  el.classList.add('neuron-particle');
+  const size = Math.random()*6+2;
+  el.style.cssText = `
+    width:${size}px;height:${size}px;
+    left:${Math.random()*100}%;
+    background:${colors[Math.floor(Math.random()*colors.length)]};
+    animation-duration:${Math.random()*8+6}s;
+    animation-delay:${Math.random()*5}s;
+  `;
+  heroBg.appendChild(el);
+}
+
+// ========= COUNT UP =========
+let counted = false;
+function countUp(el, target, duration) {
+  let start = 0;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    start += step;
+    if (start >= target) { el.textContent = target.toLocaleString(); clearInterval(timer); return; }
+    el.textContent = Math.floor(start).toLocaleString();
+  }, 16);
+}
+
+// ========= INTERSECTION OBSERVER =========
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      if (e.target.id === 'count-stat' && !counted) {
+        counted = true;
+        countUp(e.target, 100000, 1500);
+      }
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// ========= ACTIVITIES =========
+const acts = [
+  { icon:'😂', name:'Laughter', boost:70, color:'#FFD60A' },
+  { icon:'🎵', name:'Music', boost:90, color:'#BF5AF2' },
+  { icon:'🏃', name:'Exercise', boost:85, color:'#30D158' },
+  { icon:'📱', name:'Social Media', boost:65, color:'#FF2D55' },
+  { icon:'🍕', name:'Food', boost:75, color:'#FF6B35' },
+  { icon:'🎮', name:'Gaming', boost:80, color:'#0A84FF' },
+  { icon:'💬', name:'Compliment', boost:60, color:'#FF2D55' },
+  { icon:'☕', name:'Caffeine', boost:55, color:'#8B5A2B' },
+  { icon:'🧠', name:'Learning', boost:70, color:'#FFD60A' },
+  { icon:'❤️', name:'Love', boost:95, color:'#FF2D55' },
+  { icon:'🌿', name:'Nature', boost:65, color:'#30D158' },
+  { icon:'🏆', name:'Winning', boost:100, color:'#FFD60A' },
+];
+
+const grid = document.getElementById('act-grid');
+acts.forEach(a => {
+  const card = document.createElement('div');
+  card.className = 'activity-card';
+  card.style.setProperty('--card-color', a.color);
+  card.innerHTML = `
+    <div class="activity-icon">${a.icon}</div>
+    <div class="activity-name">${a.name}</div>
+    <div class="activity-boost">+${a.boost}%</div>
+    <div class="activity-bar-wrap"><div class="activity-bar" style="--card-color:${a.color};width:0%"></div></div>
+  `;
+  card.addEventListener('click', () => {
+    card.querySelector('.activity-bar').style.width = a.boost + '%';
+    spawnSplat(a.icon);
+    flashScreen();
+  });
+  grid.appendChild(card);
+});
+
+function spawnSplat(emoji) {
+  const el = document.createElement('div');
+  el.className = 'dopamine-splat';
+  el.textContent = emoji;
+  el.style.left = (Math.random()*80+10)+'%';
+  el.style.top = (Math.random()*60+20)+'%';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1600);
+}
+
+function flashScreen() {
+  const fl = document.createElement('div');
+  fl.className = 'flash';
+  document.body.appendChild(fl);
+  setTimeout(() => fl.remove(), 300);
+}
+
+// ========= DOPAMINE METER =========
+let dopamineLevel = 0;
+let streak = 0;
+const msgs = [
+  "That felt good, didn't it?",
+  "More? Oh, you WANT more...",
+  "You can't stop. It's biology.",
+  "YOUR NUCLEUS ACCUMBENS IS SCREAMING",
+  "MAXIMUM DOPAMINE! ARE YOU OKAY?!",
+  "🚨 OVERDRIVE MODE 🚨",
+];
+
+function hitDopamine() {
+  streak++;
+  const boost = Math.min(15, 8 + streak * 2);
+  dopamineLevel = Math.min(100, dopamineLevel + boost);
+  document.getElementById('main-meter-bar').style.width = dopamineLevel + '%';
+  document.getElementById('dopamine-level').textContent = Math.round(dopamineLevel) + '%';
+  document.getElementById('meter-msg').textContent = msgs[Math.min(streak-1, msgs.length-1)];
+  document.getElementById('streak-display').textContent = streak > 1 ? `🔥 ${streak}x STREAK` : '';
+
+  spawnSplat(['⚡','💊','✨','🔥','💥'][Math.floor(Math.random()*5)]);
+  if (dopamineLevel >= 100) {
+    document.getElementById('meter-msg').textContent = '🧠 BRAIN FULLY SATURATED. SCIENTIST CONCERNED.';
+    document.getElementById('dopamine-level').style.animation = 'title-glitch 0.5s infinite';
+  }
+  flashScreen();
+}
+
+// ========= QUIZ =========
+const questions = [
+  { q: "Dopamine is released MOST when you...?", opts: ["Complete a reward","Anticipate a reward","Eat your favorite food","Get a compliment"], correct: 1, fact: "✅ ANTICIPATION releases more dopamine than the reward itself!" },
+  { q: "Which pathway handles reward and motivation?", opts: ["Corticobasal","Mesolimbic","Nigrostriatal","Tuberoinfundibular"], correct: 1, fact: "✅ The mesolimbic pathway is your brain's reward highway!" },
+  { q: "Low dopamine is linked to which disorder?", opts: ["Anxiety","Depression","ADHD","All of these"], correct: 3, fact: "✅ Low dopamine is implicated in depression, ADHD, and more!" },
+  { q: "Which neurotransmitter is dopamine's closest cousin?", opts: ["GABA","Serotonin","Norepinephrine","Acetylcholine"], correct: 2, fact: "✅ Norepinephrine is made directly FROM dopamine!" },
+  { q: "Social media exploits dopamine by using...?", opts: ["Fixed reward","Variable reward","Delayed reward","No reward"], correct: 1, fact: "✅ Variable (unpredictable) rewards are the most addictive!" },
+];
+
+let qIndex = 0, quizScore = 0, answered = false;
+
+function buildQuizProgress() {
+  const prog = document.getElementById('quiz-progress');
+  prog.innerHTML = '';
+  questions.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'quiz-dot' + (i < qIndex ? ' done' : '');
+    prog.appendChild(d);
+  });
+}
+
+function loadQuestion() {
+  if (qIndex >= questions.length) {
+    document.getElementById('quiz-q').textContent = "🧠 Quiz Complete!";
+    document.getElementById('quiz-opts').innerHTML = `<div style="text-align:center;padding:20px"><div style="font-family:'Bangers',cursive;font-size:60px;color:var(--dopamine)">${quizScore}/${questions.length}</div><p style="color:rgba(255,255,255,0.6);margin-top:10px">${quizScore>=4?'Your brain is MASSIVE 🧠':'Keep learning — dopamine rewards it! ⚡'}</p></div>`;
+    document.getElementById('quiz-feedback').textContent = '';
+    document.getElementById('final-score').textContent = quizScore + '/' + questions.length;
+    document.getElementById('finale-msg').textContent = quizScore >= 4 ? "Your brain on dopamine is absolutely MASSIVE. 🧠" : "Keep scrolling, keep learning — that IS dopamine! ⚡";// slight delay after score reveal
+    return;
+  }
+  answered = false;
+  buildQuizProgress();
+  const q = questions[qIndex];
+  document.getElementById('quiz-q').textContent = q.q;
+  document.getElementById('quiz-feedback').textContent = '';
+  const opts = document.getElementById('quiz-opts');
+  opts.innerHTML = '';
+  q.opts.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.innerHTML = `<span class="option-letter">${'ABCD'[i]}</span>${o}`;
+    btn.onclick = () => {
+      if (answered) return;
+      answered = true;
+      if (i === q.correct) {
+        btn.classList.add('correct');
+        quizScore++;
+        document.getElementById('quiz-feedback').textContent = q.fact;
+        document.getElementById('quiz-feedback').style.color = 'var(--neuron)';
+        spawnSplat('✅');
+      } else {
+        btn.classList.add('wrong');
+        opts.children[q.correct].classList.add('correct');
+        document.getElementById('quiz-feedback').textContent = q.fact;
+        document.getElementById('quiz-feedback').style.color = 'var(--dopamine)';
+      }
+      setTimeout(() => { qIndex++; loadQuestion(); }, 1800);
+    };
+    opts.appendChild(btn);
+  });
+}
+
+loadQuestion();
+
+// ========= HACKS =========
+const hacks = [
+  { num:'01', title:'Cold Exposure', desc:'Cold showers spike dopamine by up to 250% and keep it elevated for hours. Not comfortable. Very effective.' },
+  { num:'02', title:'Exercise', desc:'Even 20 minutes of cardio floods your brain with dopamine, serotonin, and endorphins simultaneously.' },
+  { num:'03', title:'Deep Work', desc:'Completing hard tasks triggers massive dopamine bursts. The harder the challenge, the bigger the hit.' },
+  { num:'04', title:'Music', desc:'Your favorite songs activate the same dopamine pathways as food, sex, and drugs. Literally.' },
+  { num:'05', title:'Sunlight', desc:'Morning sunlight regulates dopamine production. 10 minutes outside resets your reward system.' },
+  { num:'06', title:'Fasting', desc:'Short-term fasting increases dopamine receptor sensitivity — you feel MORE from the same reward.' },
+];
+
+const hGrid = document.getElementById('hacks-grid');
+hacks.forEach(h => {
+  const card = document.createElement('div');
+  card.className = 'hack-card';
+  card.innerHTML = `<div class="hack-num">${h.num}</div><div class="hack-title">${h.title}</div><div class="hack-desc">${h.desc}</div>`;
+  hGrid.appendChild(card);
+});
+
+// ========= SHARE =========
+function sharePage() {
+  if (navigator.share) {
+    navigator.share({ title: 'Your Brain on Dopamine', text: 'Mind-blowing neuroscience experience!', url: location.href });
+  } else {
+    navigator.clipboard.writeText(location.href).then(() => alert('Link copied!'));
+  }
+}
+
+// ========= ACTIVITIES OBSERVER =========
+const actObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      document.querySelectorAll('.activity-bar').forEach((b,i) => {
+        setTimeout(() => {
+          const boost = acts[i] ? acts[i].boost : 50;
+          b.style.width = boost + '%';
+        }, i * 80);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+
+const actGrid = document.getElementById('act-grid');
+if (actGrid) actObs.observe(actGrid);
+</script>
+</body>
+</html>
